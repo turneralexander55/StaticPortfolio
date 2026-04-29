@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Alexander Turner — Salesforce Administrator specializing in Experience Cloud, Business Analysis, Flow Automation, Integrations, and Production Support. Supporting 800+ portals at CED."
+        />
+        <meta
+            name="keywords"
+            content="Salesforce Administrator, Experience Cloud, Business Analysis, Flow Automation, SOQL, Access Management, Security, Integration, Salesloft, Alexander Turner, CED, Consolidated Electrical Distributors"
+        />
+        <meta name="author" content="Alexander Turner" />
+        <title>Alexander Turner | Salesforce Administrator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --deep: #0b0029;
+                --gold: #96825f;
+                --p1: #e0b3ff;
+                --p2: #b57cff;
+                --text: #e6e6eb;
+                --card: rgba(11, 0, 41, 0.55);
+                --border: rgba(150, 130, 95, 0.4);
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                background: var(--deep);
+                color: var(--text);
+                font-family: "Lato", sans-serif;
+                font-size: 1rem;
+                line-height: 1.75;
+            }
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                background:
+                    radial-gradient(
+                        ellipse 80% 50% at 50% -10%,
+                        rgba(120, 40, 200, 0.2) 0%,
+                        transparent 70%
+                    ),
+                    radial-gradient(
+                        ellipse 60% 40% at 85% 85%,
+                        rgba(80, 0, 160, 0.13) 0%,
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        ellipse 40% 60% at 10% 60%,
+                        rgba(60, 0, 120, 0.1) 0%,
+                        transparent 60%
+                    );
+            }
+
+            /* NAV */
+            nav {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                background: rgba(11, 0, 41, 0.9);
+                backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--border);
+                padding: 0.85rem 2rem;
+                display: flex;
+                justify-content: center;
+                gap: clamp(1rem, 3vw, 2.25rem);
+                flex-wrap: wrap;
+            }
+            nav a {
+                color: var(--gold);
+                text-decoration: none;
+                font-size: 0.82rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                opacity: 0.85;
+                transition:
+                    opacity 0.2s,
+                    color 0.2s;
+            }
+            nav a:hover {
+                opacity: 1;
+                color: var(--p1);
+            }
+
+            main {
+                position: relative;
+                z-index: 1;
+            }
+
+            /* SECTION WRAPPERS */
+            .section-wrap {
+                max-width: 1440px;
+                margin: 0 auto;
+                padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+            }
+            .outer-card {
+                background: rgba(11, 0, 41, 0.45);
+                border-radius: 28px;
+                box-shadow:
+                    0 20px 40px rgba(0, 0, 0, 0.35),
+                    0 0 0 2px var(--border);
+                backdrop-filter: blur(14px);
+                padding: clamp(1.5rem, 5vw, 3rem);
+                margin-bottom: 2rem;
+            }
+            .inner-card {
+                background: var(--card);
+                border-radius: 20px;
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+                padding: clamp(1.5rem, 4vw, 2.75rem);
+            }
+
+            /* SECTION HEADER */
+            .sec-head {
+                text-align: center;
+                margin-bottom: 2.5rem;
+            }
+            .sec-title {
+                font-family: "Cinzel", serif;
+                font-size: clamp(1.8rem, 5vw, 3rem);
+                font-weight: 600;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--gold);
+                opacity: 0.95;
+            }
+            .gold-rule {
+                width: 100%;
+                max-width: 800px;
+                height: 3px;
+                margin: 0.75rem auto 0;
+                border-radius: 3px;
+                background: linear-gradient(
+                    90deg,
+                    rgba(150, 130, 95, 0) 0%,
+                    rgba(150, 130, 95, 0.85) 50%,
+                    rgba(150, 130, 95, 0) 100%
+                );
+                box-shadow:
+                    0 0 6px rgba(150, 130, 95, 0.45),
+                    0 0 12px rgba(150, 130, 95, 0.3);
+            }
+
+            /* GRAD TEXT */
+            .gt {
+                background: linear-gradient(135deg, var(--p1), var(--p2));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            /* BODY TEXT */
+            .body-text {
+                font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+                line-height: 1.75;
+                color: var(--text);
+            }
+
+            /* BUTTONS */
+            .btn {
+                display: inline-block;
+                padding: 0.55rem 1.25rem;
+                border-radius: 999px;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-decoration: none;
+                transition:
+                    opacity 0.2s,
+                    transform 0.15s;
+            }
+            .btn:hover {
+                opacity: 0.85;
+                transform: translateY(-1px);
+            }
+            .btn-primary {
+                color: #0b0029;
+                background: linear-gradient(135deg, var(--p1), var(--p2));
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            }
+            .btn-outline {
+                color: var(--p1);
+                border: 1.5px solid rgba(181, 124, 255, 0.45);
+                background: transparent;
+            }
+
+            /* UNDERLINE ACCENT */
+            .title-rule {
+                width: 100%;
+                max-width: 450px;
+                height: 2px;
+                background: linear-gradient(135deg, var(--p1), var(--p2));
+                border-radius: 2px;
+                margin-bottom: 1.25rem;
+            }
+
+            /* PROJECT CARDS */
+            .card-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1.25rem;
+                margin-bottom: 1.25rem;
+            }
+            .proj-card {
+                flex: 1 1 280px;
+                min-width: 260px;
+                max-width: calc(33.333% - 0.85rem);
+                border-radius: 1.25rem;
+                background: var(--card);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(14px);
+                padding: 1.5rem;
+            }
+            .proj-card h3 {
+                font-size: 1.35rem;
+                font-weight: 800;
+                margin-bottom: 0.5rem;
+            }
+            .proj-card p {
+                color: rgba(255, 255, 255, 0.88);
+                line-height: 1.5;
+                font-size: 1rem;
+            }
+            .tags {
+                margin-top: 1rem;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .tag {
+                padding: 0.35rem 0.6rem;
+                border-radius: 999px;
+                border: 1px solid rgba(150, 130, 95, 0.35);
+                color: var(--gold);
+                font-size: 0.85rem;
+            }
+
+            /* PROJECT DETAIL */
+            .proj-detail {
+                background: var(--card);
+                border-radius: 1.5rem;
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+                padding: clamp(1.5rem, 5vw, 2.5rem);
+                margin-bottom: 1.5rem;
+            }
+            .proj-detail h3 {
+                font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+                font-weight: 800;
+                margin-bottom: 0.5rem;
+            }
+            .proj-detail h4 {
+                font-size: clamp(1.15rem, 4vw, 1.4rem);
+                font-weight: 800;
+                margin-bottom: 0.4rem;
+                margin-top: 1.4rem;
+            }
+            .proj-detail p,
+            .proj-detail li {
+                font-size: clamp(1.05rem, 4vw, 1.2rem);
+                line-height: 1.75;
+                color: var(--text);
+            }
+            .proj-detail ul {
+                padding-left: 1.35rem;
+            }
+            .proj-detail li {
+                margin-bottom: 0.25rem;
+            }
+
+            /* EXPERIENCE */
+            .exp-wrap {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 3rem;
+                align-items: center;
+                justify-content: center;
+            }
+            .exp-img {
+                flex: 0 1 260px;
+                display: flex;
+                justify-content: center;
+            }
+            .exp-img img {
+                width: 100%;
+                max-width: 260px;
+                height: auto;
+                border-radius: 14px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            }
+            .exp-text {
+                flex: 1 1 600px;
+                min-width: 280px;
+            }
+            .exp-company {
+                font-size: clamp(1.4rem, 2.8vw, 1.6rem);
+                font-weight: 800;
+                margin-bottom: 0.5rem;
+            }
+            .exp-role {
+                font-size: clamp(1.15rem, 3.5vw, 1.4rem);
+                margin-bottom: 1.5rem;
+            }
+
+            /* HIGHLIGHT CARDS */
+            .highlight-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 3rem;
+                justify-content: center;
+            }
+            .highlight-card {
+                flex: 1 1 300px;
+                max-width: 420px;
+                background: var(--card);
+                padding: 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+                text-align: center;
+            }
+            .highlight-card h3 {
+                font-size: clamp(1.3rem, 2.8vw, 1.5rem);
+                font-weight: 800;
+                margin-bottom: 0.5rem;
+            }
+            .highlight-card h4 {
+                font-size: clamp(1rem, 3.5vw, 1.2rem);
+                margin-bottom: 1.25rem;
+            }
+
+            /* CERT ROWS */
+            .cert-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 3rem;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 3rem;
+            }
+            .cert-img {
+                flex: 0 0 220px;
+                display: flex;
+                justify-content: center;
+            }
+            .cert-img img {
+                width: 100%;
+                max-width: 220px;
+                height: auto;
+                border-radius: 14px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            }
+            .cert-text {
+                flex: 1 1 0;
+                width: 100%;
+                min-width: 280px;
+                background: var(--card);
+                padding: 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            }
+            .cert-text h3 {
+                font-size: clamp(1.4rem, 2.8vw, 1.6rem);
+                font-weight: 800;
+                margin-bottom: 0.5rem;
+            }
+            .cert-text h4 {
+                font-size: clamp(1.15rem, 3.5vw, 1.35rem);
+                margin-bottom: 1.25rem;
+            }
+
+            /* FOOTER */
+            footer {
+                text-align: center;
+                padding: 2rem;
+                color: rgba(150, 130, 95, 0.6);
+                font-size: 0.85rem;
+                border-top: 1px solid rgba(150, 130, 95, 0.15);
+                position: relative;
+                z-index: 1;
+            }
+
+            /* HERO */
+            #home {
+                padding-top: clamp(3rem, 8vw, 6rem);
+                padding-bottom: clamp(2rem, 5vw, 3rem);
+            }
+            .hero-wrap {
+                text-align: center;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+            .hero-eyebrow {
+                font-size: clamp(0.85rem, 2vw, 1rem);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 0.75rem;
+            }
+            .hero-name {
+                font-family: "Cinzel", serif;
+                font-size: clamp(2.5rem, 8vw, 5rem);
+                font-weight: 700;
+                color: #fff;
+                line-height: 1.1;
+                margin-bottom: 0.75rem;
+            }
+            .hero-sub {
+                font-size: clamp(1rem, 2.5vw, 1.2rem);
+                color: rgba(230, 230, 235, 0.7);
+                margin-bottom: 2rem;
+            }
+            .hero-btns {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-bottom: 3rem;
+            }
+            .welcome-box {
+                max-width: 900px;
+                margin: 0 auto 2rem;
+                padding: clamp(1.5rem, 4vw, 2.5rem);
+                background: rgba(11, 0, 41, 0.6);
+                border-radius: 22px;
+                box-shadow:
+                    0 20px 45px rgba(0, 0, 0, 0.45),
+                    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            }
+            .welcome-box p {
+                font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+                line-height: 1.75;
+                color: var(--text);
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+            .welcome-box p:last-child {
+                margin-bottom: 0;
+            }
+            .nav-cards {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+            .nav-card {
+                flex: 1 1 160px;
+                max-width: 200px;
+                background: var(--card);
+                border-radius: 1rem;
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+                padding: 1.25rem 1rem;
+                text-align: center;
+                text-decoration: none;
+                color: var(--text);
+                transition:
+                    transform 0.2s,
+                    box-shadow 0.2s;
+            }
+            .nav-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            }
+            .nav-card span {
+                display: block;
+                font-size: 1.5rem;
+                margin-bottom: 0.4rem;
+            }
+            .nav-card strong {
+                font-size: 0.85rem;
+                letter-spacing: 0.05em;
+                color: var(--gold);
+                text-transform: uppercase;
+            }
+
+            /* ABOUT */
+            .about-section {
+                margin-bottom: 1.5rem;
+            }
+
+            @media (max-width: 700px) {
+                .proj-card {
+                    max-width: 100%;
+                }
+                .exp-wrap,
+                .cert-row {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <main>
+            <!-- ══════════════════════════════════════════════════════ HOME -->
+            <div id="home" class="section-wrap">
+                <div class="hero-wrap">
+                    <p class="hero-eyebrow">Salesforce Administrator</p>
+                    <h1 class="hero-name">Alexander Turner</h1>
+                    <p class="hero-sub">
+                        B2B E-Commerce &amp; Platform Operations
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary"
+                            >Contact Me</a
+                        >
+                        <a
+                            href="https://orgfarm-5cd667cecf-dev-ed.develop.my.site.com/Portfolio/s/"
+                            class="btn btn-outline"
+                            target="_blank"
+                            >Full Portfolio →</a
+                        >
+                    </div>
+                </div>
+
+                <div class="welcome-box">
+                    <h2
+                        class="sec-title"
+                        style="
+                            font-size: clamp(1.4rem, 4vw, 2rem);
+                            margin-bottom: 0.75rem;
+                            text-align: center;
+                        "
+                    >
+                        Welcome to My Portfolio
+                    </h2>
+                    <div class="gold-rule" style="margin-bottom: 1.5rem"></div>
+                    <p>
+                        This site is a look at my journey into Salesforce —
+                        where I started, what I've learned along the way, and
+                        the experience I've gained supporting real systems and
+                        real users.
+                    </p>
+                    <p>
+                        You'll find my professional background, projects, and
+                        certifications, along with the work that's shaped how I
+                        approach problem solving on the platform.
+                    </p>
+                </div>
+
+                <div class="nav-cards">
+                    <a href="#about" class="nav-card"
+                        ><span>👤</span><strong>About Me</strong></a
+                    >
+                    <a href="#education" class="nav-card"
+                        ><span>🎓</span><strong>Education</strong></a
+                    >
+                    <a href="#experience" class="nav-card"
+                        ><span>💼</span><strong>Experience</strong></a
+                    >
+                    <a href="#projects" class="nav-card"
+                        ><span>📋</span><strong>Projects</strong></a
+                    >
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ ABOUT -->
+            <div id="about" class="section-wrap">
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">About Me</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+
+                    <div class="inner-card about-section">
+                        <h3
+                            class="gt"
+                            style="
+                                font-size: clamp(1.4rem, 2.8vw, 1.6rem);
+                                font-weight: 800;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Background
+                        </h3>
+                        <p class="body-text" style="margin-bottom: 1.25rem">
+                            I'm a Salesforce Administrator with a hands-on
+                            mindset shaped by military service and years of
+                            blue-collar work before transitioning into tech.
+                            That background influences how I approach
+                            Salesforce: I value clear design, dependable
+                            systems, and solutions that are practical to support
+                            in the real world.
+                        </p>
+                        <p class="body-text" style="margin-bottom: 1.25rem">
+                            I enjoy working in complex Salesforce environments
+                            where access models, security, and user experience
+                            actually matter. I'm especially drawn to solving
+                            problems that sit at the intersection of people,
+                            process, and platform — making things work better
+                            not just technically, but operationally.
+                        </p>
+                        <p class="body-text">
+                            I consider myself a lifelong student and am always
+                            looking to broaden my knowledge, expand my scope,
+                            and increase the impact of my work. Learning new
+                            tools, refining my approach, and adapting to change
+                            are parts of the job that I genuinely enjoy.
+                        </p>
+                    </div>
+
+                    <div class="inner-card" style="margin-top: 1.5rem">
+                        <h3
+                            class="gt"
+                            style="
+                                font-size: clamp(1.4rem, 2.8vw, 1.6rem);
+                                font-weight: 800;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Hobbies &amp; Interests
+                        </h3>
+                        <p class="body-text" style="margin-bottom: 1.25rem">
+                            Outside of work, I'm a family man and enjoy spending
+                            time with my wife and kids. I like gaming, camping,
+                            and cooking, and many non-Salesforce related IT
+                            projects like working with Linux, virtualization,
+                            and home server and network projects. I tend to
+                            gravitate toward strategy, automation, or deep
+                            character building games like Path of Exile and
+                            Hearts of Iron that reward planning and thoughtful
+                            decision-making.
+                        </p>
+                        <p class="body-text">
+                            I enjoy activities that encourage problem-solving
+                            and long-term thinking, whether that's in my
+                            personal time or in the way I approach my work.
+                            Anything that keeps the mind active is a sure bet to
+                            grab my attention.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ PROJECTS -->
+            <div id="projects" class="section-wrap">
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Projects</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+
+                    <!-- Category Cards Row 1 -->
+                    <div class="card-grid">
+                        <div class="proj-card">
+                            <h3 class="gt">Automation</h3>
+                            <p>
+                                Designing and implementing automation to reduce
+                                manual work, streamline efficiency, and scale
+                                Salesforce operations reliably.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Flows</span
+                                ><span class="tag">Standardization</span
+                                ><span class="tag">Efficiency</span>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <h3 class="gt">Auditing &amp; Governance</h3>
+                            <p>
+                                Proactively auditing users, permissions,
+                                licenses, and data to maintain org health,
+                                compliance, and security.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">SOQL</span
+                                ><span class="tag">Permissions</span
+                                ><span class="tag">Org Health</span
+                                ><span class="tag">Security</span>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <h3 class="gt">Bug Diagnosis</h3>
+                            <p>
+                                Investigating, isolating, and resolving
+                                Salesforce issues across automation, access,
+                                integrations and custom coding solutions.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Root Cause</span
+                                ><span class="tag">Troubleshooting</span
+                                ><span class="tag">Production</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Cards Row 2 -->
+                    <div class="card-grid">
+                        <div class="proj-card">
+                            <h3 class="gt">Business Analysis</h3>
+                            <p>
+                                Translating business needs into platform
+                                solutions — gathering requirements, writing
+                                development stories, and bridging the gap
+                                between users and technical teams.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Requirements</span
+                                ><span class="tag">Dev Stories</span
+                                ><span class="tag">Process Design</span
+                                ><span class="tag">Stakeholder Review</span>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <h3 class="gt">Integrations</h3>
+                            <p>
+                                Connecting Salesforce with external systems and
+                                vendors — supporting data flows, troubleshooting
+                                sync issues, and ensuring platform reliability
+                                across connected tools.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">APIs</span
+                                ><span class="tag">Data Sync</span
+                                ><span class="tag">Vendors</span
+                                ><span class="tag">OAuth</span>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <h3 class="gt">User Enablement &amp; Training</h3>
+                            <p>
+                                Building user confidence through documentation,
+                                webinars, and hands-on training — driving
+                                adoption and reducing support burden across the
+                                platform.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Adoption</span
+                                ><span class="tag">Documentation</span
+                                ><span class="tag">Webinars</span
+                                ><span class="tag">Change Management</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin: 1.5rem 0 2rem">
+                        <a
+                            href="https://orgfarm-5cd667cecf-dev-ed.develop.my.site.com/Portfolio/s/projects/automations"
+                            class="btn btn-outline"
+                            target="_blank"
+                            >View Full Project Detail on Portfolio →</a
+                        >
+                    </div>
+
+                    <!-- ── PROJECT DETAILS ─────────────────── -->
+                    <div class="sec-head" style="margin-top: 1rem">
+                        <h2
+                            class="sec-title"
+                            style="font-size: clamp(1.4rem, 4vw, 2rem)"
+                        >
+                            Project Case Studies
+                        </h2>
+                        <div class="gold-rule" style="max-width: 500px"></div>
+                    </div>
+
+                    <!-- AUTOMATION -->
+                    <div class="proj-detail">
+                        <h3 class="gt">
+                            Automated Website &amp; Portal Provisioning
+                        </h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            I designed a multi-stage Salesforce Screen Flow to
+                            automate and standardize website and portal
+                            provisioning, consolidating a previously manual,
+                            error-prone process into a guided workflow. While
+                            many steps could be automated directly, several
+                            critical configuration areas existed outside the
+                            reach of Salesforce APIs or Flow actions.
+                        </p>
+                        <h4 class="gt">Design Approach</h4>
+                        <p>
+                            To address platform limitations, the Flow
+                            intentionally combines automation with guided,
+                            human-assisted steps. For configuration areas that
+                            cannot be programmatically influenced — such as
+                            domain setup within Salesforce Setup and
+                            off-platform analytics configuration — the Flow
+                            presents structured screens with screenshots,
+                            copy-paste–ready values, and clear instructions.
+                            This ensured consistency and correctness without
+                            relying on memory or external documentation.
+                        </p>
+                        <h4 class="gt">Validation &amp; Control</h4>
+                        <p>
+                            The Flow validates inputs early — including URL
+                            uniqueness and formatting — before allowing any
+                            records to be created. It guides users through
+                            sequential setup stages, gating progress with
+                            decision logic to prevent partial or invalid
+                            configurations. Existing records are detected and
+                            reused where possible to avoid duplication, while
+                            controlled creation is supported when required.
+                        </p>
+                        <h4 class="gt">Cross-System Integration</h4>
+                        <p>
+                            For off-platform services such as analytics
+                            configuration, the Flow standardizes how information
+                            is generated and handed off, reducing setup variance
+                            and minimizing back-and-forth between systems. All
+                            required actions remain in a single guided path
+                            rather than being scattered across documentation or
+                            tribal knowledge.
+                        </p>
+                        <h4 class="gt">Outcome</h4>
+                        <p>
+                            This hybrid approach — combining automation,
+                            validation, and guided manual steps — allowed the
+                            provisioning process to be fully standardized
+                            despite platform constraints. It reduced setup time
+                            from over an hour to less than 5 minutes, eliminated
+                            common errors, and ensured that even non-automatable
+                            steps were performed consistently and correctly.
+                        </p>
+                    </div>
+
+                    <!-- AUDITING -->
+                    <div class="proj-detail">
+                        <h3 class="gt">Salesforce Mass Storage Reduction</h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            During a platform audit, I analyzed Salesforce data
+                            and file storage usage after identifying sustained
+                            growth that posed long-term cost and scalability
+                            risks. Standard reporting could not reliably query
+                            the full historical dataset, requiring deeper
+                            analysis to establish defensible usage estimates.
+                        </p>
+                        <h4 class="gt">Background</h4>
+                        <p>
+                            Storage growth had reached a point where long-term
+                            sustainability and cost exposure became a concern.
+                            Reporting limitations required conservative
+                            estimation across multiple time ranges.
+                        </p>
+                        <h4 class="gt">Findings</h4>
+                        <p>
+                            A significant portion of records older than five
+                            years were rarely accessed yet continued to consume
+                            standard Salesforce storage. File storage was also
+                            heavily over-allocated.
+                        </p>
+                        <h4 class="gt">Outcome</h4>
+                        <p>
+                            The proposed archival strategy reduced long-term
+                            storage costs, improved scalability, and established
+                            sustainable data lifecycle governance utilizing Big
+                            Object Storage. The strategy is projected to reduce
+                            the org's data footprint by approximately 40%.
+                        </p>
+                    </div>
+
+                    <!-- BUG FINDS -->
+                    <div class="proj-detail">
+                        <h3 class="gt">Registration Approval Logic Failure</h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            Diagnosed a silent failure in a customer portal
+                            registration workflow caused by editable status
+                            fields bypassing required approval logic.
+                        </p>
+                        <h4 class="gt">Context</h4>
+                        <p>
+                            Customer portal registrations entered Salesforce for
+                            manual review and approval before a portal user was
+                            created. The process relied on task actions,
+                            approval buttons, screenflows and status
+                            transitions.
+                        </p>
+                        <h4 class="gt">Observed Workflow</h4>
+                        <ul>
+                            <li>
+                                Customer submits registration via the portal
+                            </li>
+                            <li>Registration record appears in Salesforce</li>
+                            <li>
+                                Task owner reviews and associates a customer
+                            </li>
+                            <li>Explicit approval action is required</li>
+                            <li>Portal user is created only after approval</li>
+                        </ul>
+                        <h4 class="gt">Root Cause</h4>
+                        <ul>
+                            <li>
+                                Status field was editable in multiple UI
+                                contexts
+                            </li>
+                            <li>
+                                Users could manually advance records to approved
+                            </li>
+                            <li>
+                                Approval logic triggering flow was silently
+                                bypassed
+                            </li>
+                            <li>No validation or error feedback occurred</li>
+                        </ul>
+                        <h4 class="gt">Impact</h4>
+                        <ul>
+                            <li>Portal users were never created</li>
+                            <li>Customers never received access</li>
+                            <li>Internal users believed work was complete</li>
+                            <li>
+                                Issue persisted silently in production for years
+                                resulting in double digit percentage failure
+                                rate
+                            </li>
+                        </ul>
+                        <h4 class="gt">Proposed Remediation</h4>
+                        <p>
+                            Restricted direct edits to the status field using
+                            field-level security, ensuring all state changes
+                            occur only through explicit approval actions. This
+                            preserved intended workflow while eliminating the
+                            ability to bypass business logic.
+                        </p>
+                    </div>
+
+                    <!-- BUSINESS ANALYSIS -->
+                    <div class="proj-detail">
+                        <h3 class="gt">
+                            Sales Intelligence Modernization &amp; Vendor
+                            Consolidation
+                        </h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            The Sales Director identified that the team's
+                            existing intelligence tools — Newsedge for news
+                            monitoring and Orbis for company data — were costly
+                            and misaligned with our needs as an electrical
+                            distributor. I was tasked with researching
+                            alternatives, evaluating options, and recommending a
+                            path forward.
+                        </p>
+                        <h4 class="gt">Problem</h4>
+                        <p>
+                            Newsedge was providing news monitoring the team
+                            wasn't effectively acting on, with no direct
+                            integration into Salesforce. Orbis offered a depth
+                            of financial and corporate data better suited to
+                            investment firms or financial institutions — far
+                            beyond what an electrical distributor needs to
+                            identify sales opportunities. Both tools represented
+                            significant annual spend without proportional value.
+                        </p>
+                        <h4 class="gt">Analysis &amp; Approach</h4>
+                        <p>
+                            I researched and evaluated alternative solutions
+                            against our actual use case — surfacing relevant
+                            customer news directly to the sales team within
+                            Salesforce, and replacing Orbis with a company data
+                            provider better matched to our industry and budget.
+                            My recommendation was to integrate NewsAPI.ai
+                            directly onto the Account object in Salesforce,
+                            compiling real-time news about customers to surface
+                            sales signals where reps already work. For company
+                            data, I recommended transitioning from Orbis to Dun
+                            &amp; Bradstreet as a right-sized alternative.
+                        </p>
+                        <h4 class="gt">Outcome</h4>
+                        <p>
+                            The NewsAPI.ai integration was implemented by our
+                            development team and is live on the Account object,
+                            delivering contextual customer news directly to
+                            sales reps inside Salesforce. The Orbis to Dun &amp;
+                            Bradstreet transition is currently underway.
+                            Combined, these changes are projected to save
+                            approximately $70,000 annually while providing
+                            intelligence that is more relevant and more
+                            accessible than what either legacy tool offered.
+                        </p>
+                    </div>
+
+                    <!-- INTEGRATIONS -->
+                    <div class="proj-detail">
+                        <h3 class="gt">
+                            Salesloft &amp; Salesforce Bidirectional Integration
+                        </h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            Salesloft was already in active use by the Sales
+                            team but operated entirely disconnected from
+                            Salesforce. Activities, engagement data, and rep
+                            actions lived in Salesloft with no path back to the
+                            platform of record — creating blind spots in
+                            reporting, duplicate effort, and no single source of
+                            truth for customer interactions. I headed the
+                            project to connect the two systems, handling
+                            research, development story writing, field mapping,
+                            and the standard object integrations end to end.
+                        </p>
+                        <h4 class="gt">Challenge</h4>
+                        <p>
+                            Salesloft's standard Salesforce integration is built
+                            around native objects. Two of our core objects were
+                            custom-built, which broke the out-of-the-box
+                            integration path entirely. These objects were
+                            central to how our org tracked customer
+                            relationships, meaning they couldn't be worked
+                            around — they had to be supported directly.
+                        </p>
+                        <h4 class="gt">Approach</h4>
+                        <p>
+                            I completed the field mapping and configured the
+                            standard object integrations myself, establishing
+                            the bidirectional sync between the two platforms —
+                            Salesloft as the place of action for reps,
+                            Salesforce as the place of record for the business.
+                            For the custom objects, I wrote the development
+                            stories and worked directly with our developer, who
+                            exposed the necessary REST API endpoints to allow
+                            Salesloft to communicate with objects it had no
+                            native awareness of.
+                        </p>
+                        <h4 class="gt">Outcome</h4>
+                        <p>
+                            The integration is live and bidirectional across
+                            both standard and custom objects. Sales activity now
+                            flows back into Salesforce automatically, giving the
+                            business accurate engagement data on customer
+                            records without requiring reps to duplicate their
+                            work across systems.
+                        </p>
+                    </div>
+
+                    <!-- USER ENABLEMENT -->
+                    <div class="proj-detail">
+                        <h3 class="gt">Hawksearch Weekly Webinar Program</h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            Hawksearch is a third-party product search engine
+                            from Bridgeline, integrated into our Experience
+                            Cloud portals to power product discovery for
+                            customers. I run a recurring weekly webinar for
+                            internal profit center managers and their IT
+                            liaisons, teaching them how to tune and manage
+                            Hawksearch to improve search relevance and results
+                            for their customer sites.
+                        </p>
+                        <h4 class="gt">What It Covers</h4>
+                        <p>
+                            Sessions focus on search tuning techniques —
+                            boosting and burying products, managing synonyms,
+                            interpreting search analytics, and understanding how
+                            configuration changes affect what customers see. The
+                            goal is to give managers enough hands-on knowledge
+                            to own their site's search experience rather than
+                            depending on a support request for every adjustment.
+                        </p>
+                        <h4 class="gt">Impact</h4>
+                        <p>
+                            Recurring enablement reduces the support burden on
+                            the platform team and builds organizational
+                            competency that scales — each manager who can
+                            independently tune their site is one fewer
+                            escalation per week.
+                        </p>
+
+                        <h3 class="gt" style="margin-top: 2rem">
+                            Salesforce Internal User Training
+                        </h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            As the sole Salesforce resource at CED, I handle
+                            internal user training alongside every other
+                            platform responsibility. This includes onboarding
+                            new users, rolling out new functionality, and
+                            ensuring that process changes actually land with the
+                            people they affect. Training is built into release
+                            cycles — new features don't go out without users
+                            understanding how to work with them.
+                        </p>
+
+                        <h3 class="gt" style="margin-top: 2rem">
+                            Ad Hoc Customer Portal Training
+                        </h3>
+                        <div class="title-rule"></div>
+                        <p>
+                            Customer portal training is formally owned by a
+                            separate team, but in practice, questions come in
+                            from both internal staff and external customers
+                            regardless of org chart. When they do, I step in.
+                            Whether it's a profit center manager who can't find
+                            a feature or an external customer with a portal
+                            access question, I handle it — because in a lean
+                            operation, the person who knows the platform is the
+                            person who helps. It keeps issues from sitting
+                            unresolved and keeps customer relationships intact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ EXPERIENCE -->
+            <div id="experience" class="section-wrap">
+                <!-- Career Summary -->
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Career Summary</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+                    <div class="inner-card">
+                        <p class="body-text" style="margin-bottom: 1.25rem">
+                            I come from a varied background that lets me see
+                            problems from both the user side and the technical
+                            side. My work at CED spans platform administration,
+                            business analysis, integration support, and
+                            production troubleshooting — often all in the same
+                            day. I've worked hands-on with Salesforce
+                            configuration, Experience Cloud, automation, and
+                            security, but I also understand what it's like to be
+                            the person actually using the system day to day.
+                            That insight shapes how I approach every solution I
+                            build or recommend.
+                        </p>
+                        <p class="body-text">
+                            That mix has given me skills you don't always find
+                            in a purely technical role — strong communication,
+                            the ability to translate between business needs and
+                            platform capabilities, and the discipline to stay
+                            calm under pressure, shaped in part by my military
+                            background. I enjoy building solutions that are not
+                            just technically sound, but practical, maintainable,
+                            and genuinely helpful to the people who rely on
+                            them.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Salesforce Roles -->
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Salesforce Related Roles</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+                    <div class="exp-wrap">
+                        <div class="exp-img">
+                            <img
+                                src="https://i.imgur.com/A9omjV1.png"
+                                alt="Consolidated Electrical Distributors"
+                            />
+                        </div>
+                        <div class="exp-text inner-card">
+                            <h3 class="gt exp-company">
+                                Consolidated Electrical Distributors
+                            </h3>
+                            <p class="gt exp-role">Salesforce Administrator</p>
+                            <p class="body-text" style="margin-bottom: 1.25rem">
+                                At CED, I'm the sole Salesforce support resource
+                                for a highly customized org managing 800+
+                                Experience Cloud portals. I've automated portal
+                                provisioning to cut website creation from 6–8
+                                weeks to 2–4 weeks, led an initiative that
+                                eliminated two paid tools and saved ~$70,000
+                                annually, and prepared a storage reduction
+                                strategy projected to shrink the org's data
+                                footprint by ~40%.
+                            </p>
+                            <p class="body-text">
+                                Beyond administration, I support the Sales Cloud
+                                side of the org as a business analyst — writing
+                                development stories, leading stakeholder
+                                reviews, and partnering with developers to
+                                triage defects and validate releases. I also
+                                manage third-party integrations, resolve complex
+                                security and access issues, and lead weekly
+                                webinars to train users on new functionality.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Career Highlights -->
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Other Career Highlights</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+                    <div class="highlight-grid">
+                        <div class="highlight-card">
+                            <h3 class="gt">US Army</h3>
+                            <h4 class="gt">19D Cavalry Scout</h4>
+                            <p class="body-text">
+                                I served as a U.S. Army 19D Cavalry Scout, where
+                                I learned the importance of accountability,
+                                adaptability, and staying calm in high-pressure
+                                situations — habits that still shape how I
+                                approach problem-solving, communication, and
+                                support work today.
+                            </p>
+                        </div>
+                        <div class="highlight-card">
+                            <h3 class="gt">
+                                Texas Department of Criminal Justice
+                            </h3>
+                            <h4 class="gt">Correctional Officer IV</h4>
+                            <p class="body-text">
+                                I worked as a Correctional Officer, an
+                                experience that shaped my security-first mindset
+                                — emphasizing access control, situational
+                                awareness, policy enforcement, and the
+                                importance of protecting people and systems
+                                through consistency and accountability.
+                            </p>
+                        </div>
+                        <div class="highlight-card">
+                            <h3 class="gt">Capital Pumping</h3>
+                            <h4 class="gt">Operator</h4>
+                            <p class="body-text">
+                                I spent time at Capital Pumping as a large boom
+                                concrete pump operator, working directly with
+                                sales teams, contractors, and customers —
+                                experience that helps me understand the
+                                pressures and realities of the people I now
+                                support and design systems for.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ EDUCATION -->
+            <div id="education" class="section-wrap">
+                <!-- Education -->
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Education</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+                    <div class="exp-wrap">
+                        <div class="exp-img">
+                            <img
+                                src="https://i.imgur.com/xLMD8Xn.png"
+                                alt="Colorado Technical University"
+                            />
+                        </div>
+                        <div class="exp-text inner-card">
+                            <h3 class="gt exp-company">
+                                Colorado Technical University — 2020
+                            </h3>
+                            <p class="gt exp-role">
+                                Bachelor of Science in Information Technology —
+                                Magna cum Laude
+                            </p>
+                            <p class="body-text" style="margin-bottom: 1.25rem">
+                                Earning my degree in Information Technology gave
+                                me a strong foundation in systems thinking,
+                                problem-solving, and technical fundamentals that
+                                directly support my work in Salesforce.
+                                Coursework covered core concepts such as
+                                networking, security, databases, and software
+                                principles, helping me understand not just how
+                                platforms work, but why they behave the way they
+                                do.
+                            </p>
+                            <p class="body-text">
+                                Beyond the technical knowledge, the program
+                                emphasized discipline, documentation, and
+                                analytical thinking — skills I rely on daily
+                                when designing solutions, troubleshooting
+                                complex issues, and supporting users in
+                                real-world environments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Certifications</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+
+                    <div class="cert-row">
+                        <div class="cert-img">
+                            <img
+                                src="https://i.imgur.com/q8nZ4Vq.png"
+                                alt="Salesforce Certified Administrator"
+                            />
+                        </div>
+                        <div class="cert-text">
+                            <h3 class="gt">Salesforce — 2025</h3>
+                            <h4 class="gt">
+                                Salesforce Certified Platform Administrator
+                            </h4>
+                            <p class="body-text">
+                                I hold the Salesforce Platform Administrator
+                                certification, validating my ability to
+                                configure and manage user access, security
+                                models, data structures, automation, and
+                                reporting. It reinforces best practices for
+                                maintaining scalable, secure orgs and reflects
+                                my commitment to mastering Salesforce
+                                administration.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cert-row">
+                        <div class="cert-img">
+                            <img
+                                src="https://i.imgur.com/CvSXabR.png"
+                                alt="CompTIA Security+"
+                            />
+                        </div>
+                        <div class="cert-text">
+                            <h3 class="gt">CompTIA — 2024</h3>
+                            <h4 class="gt">Security+</h4>
+                            <p class="body-text">
+                                The Security+ certification validates my
+                                understanding of access control, threat
+                                mitigation, and secure system design. This
+                                knowledge directly informs how I approach
+                                Salesforce security, data protection, and
+                                least-privilege access models.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cert-row">
+                        <div class="cert-img">
+                            <img
+                                src="https://i.imgur.com/gjHZkpi.png"
+                                alt="Google Cybersecurity Certificate"
+                            />
+                        </div>
+                        <div class="cert-text">
+                            <h3 class="gt">Google — 2024</h3>
+                            <h4 class="gt">
+                                Cybersecurity Professional Certificate
+                            </h4>
+                            <p class="body-text">
+                                This program provided hands-on exposure to
+                                threat analysis, incident response, and security
+                                monitoring, reinforcing a risk-based mindset
+                                that supports secure Salesforce configuration
+                                and operational decision-making.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cert-row" style="margin-bottom: 0">
+                        <div class="cert-img">
+                            <img
+                                src="https://i.imgur.com/qDZH9RH.png"
+                                alt="Oracle Java Certification"
+                            />
+                        </div>
+                        <div class="cert-text">
+                            <h3 class="gt">Oracle — 2020</h3>
+                            <h4 class="gt">
+                                Java Foundations Junior Associate
+                            </h4>
+                            <p class="body-text">
+                                This certification demonstrates a solid
+                                foundation in object-oriented programming and
+                                problem-solving, enabling clearer communication
+                                with developers and more effective
+                                troubleshooting of Salesforce automation and
+                                custom functionality.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ CONTACT -->
+            <div id="contact" class="section-wrap">
+                <div class="outer-card">
+                    <div class="sec-head">
+                        <h2 class="sec-title">Contact Me</h2>
+                        <div class="gold-rule"></div>
+                    </div>
+                    <div
+                        class="inner-card"
+                        style="
+                            max-width: 700px;
+                            margin: 0 auto;
+                            text-align: center;
+                        "
+                    >
+                        <p class="body-text" style="margin-bottom: 2rem">
+                            If you'd like to get in touch, feel free to reach
+                            out. Whether you have a question, want to connect,
+                            or just want to say hello, I'm always open to a
+                            conversation.
+                        </p>
+                        <div
+                            style="
+                                display: flex;
+                                flex-wrap: wrap;
+                                gap: 1rem;
+                                justify-content: center;
+                                margin-bottom: 2rem;
+                            "
+                        >
+                            <a
+                                href="mailto:turner.alexander55@gmail.com"
+                                class="btn btn-primary"
+                                >✉ turner.alexander55@gmail.com</a
+                            >
+                            <a
+                                href="https://www.linkedin.com/in/alexander-turner-b00134153"
+                                class="btn btn-outline"
+                                target="_blank"
+                                >LinkedIn</a
+                            >
+                            <a
+                                href="https://orgfarm-5cd667cecf-dev-ed.develop.my.site.com/Portfolio/s/"
+                                class="btn btn-outline"
+                                target="_blank"
+                                >Full Portfolio</a
+                            >
+                        </div>
+                        <p style="color: var(--gold); font-size: 0.9rem">
+                            📍 Gatesville, TX
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>
+                Alexander Turner &copy; 2026 &nbsp;·&nbsp; Salesforce
+                Administrator &nbsp;·&nbsp;
+                <a
+                    href="https://orgfarm-5cd667cecf-dev-ed.develop.my.site.com/Portfolio/s/"
+                    style="color: var(--gold)"
+                    >Full Portfolio</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>
